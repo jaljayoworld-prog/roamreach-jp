@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RoamReach Studio — Luxury Hospitality · Korean Creator Partnerships</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0e0f11;
+      --surface: #15171a;
+      --surface-elevated: #1b1e22;
+      --ink: #f3efe7;
+      --muted: #a39d93;
+      --line: rgba(200, 169, 126, 0.22);
+      --line-subtle: rgba(255, 255, 255, 0.08);
+      --gold: #c8a97e;
+      --gold-soft: rgba(200, 169, 126, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.75;
+      font-weight: 300;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
+
+    header {
+      border-bottom: 1px solid var(--line-subtle);
+      background: rgba(14, 15, 17, 0.88);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 76px;
+    }
+
+    .brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.55rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .nav-links { display: flex; gap: 32px; align-items: center; font-size: 0.85rem; letter-spacing: 0.04em; }
+    .nav-links a { color: var(--muted); text-decoration: none; transition: color 0.25s; }
+    .nav-links a:hover { color: var(--gold); }
+
+    .btn-outline-sm {
+      border: 1px solid var(--gold);
+      color: var(--gold) !important;
+      padding: 9px 20px;
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: all 0.25s;
+    }
+
+    .btn-outline-sm:hover {
+      background: var(--gold);
+      color: #0e0f11 !important;
+    }
+
+    .hero {
+      padding: 120px 0 104px;
+      border-bottom: 1px solid var(--line-subtle);
+      background: radial-gradient(circle at 80% 15%, rgba(200, 169, 126, 0.08), transparent 48%);
+    }
+
+    .eyebrow {
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 500;
+      margin-bottom: 22px;
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.6rem, 5.5vw, 4.1rem);
+      line-height: 1.1;
+      font-weight: 400;
+      max-width: 860px;
+      margin-bottom: 26px;
+      letter-spacing: -0.01em;
+    }
+
+    h1 em { font-style: italic; color: var(--gold); }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 660px;
+      margin-bottom: 42px;
+    }
+
+    .cta-row { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+
+    .btn-gold {
+      display: inline-block;
+      background: var(--gold);
+      color: #0e0f11;
+      padding: 15px 32px;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.86rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: opacity 0.25s;
+    }
+
+    .btn-gold:hover { opacity: 0.88; }
+
+    .btn-ghost {
+      display: inline-block;
+      border: 1px solid var(--line);
+      color: var(--ink);
+      padding: 15px 28px;
+      text-decoration: none;
+      font-size: 0.86rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: border-color 0.25s;
+    }
+
+    .btn-ghost:hover { border-color: var(--gold); }
+
+    section { padding: 96px 0; border-bottom: 1px solid var(--line-subtle); }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 3.6vw, 2.75rem);
+      font-weight: 400;
+      margin-bottom: 16px;
+    }
+
+    .section-lead {
+      color: var(--muted);
+      max-width: 660px;
+      margin-bottom: 52px;
+      font-size: 0.98rem;
+    }
+
+    .insight-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .insight-card {
+      background: var(--surface);
+      border: 1px solid var(--line-subtle);
+      padding: 34px 30px;
+    }
+
+    .insight-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .insight-card h3 { font-size: 1.05rem; font-weight: 500; margin-bottom: 10px; letter-spacing: 0.02em; }
+    .insight-card p { font-size: 0.91rem; color: var(--muted); }
+
+    .tiers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .tier-card {
+      background: var(--surface);
+      border: 1px solid var(--line-subtle);
+      padding: 40px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .tier-card.featured {
+      background: var(--surface-elevated);
+      border: 1px solid var(--gold);
+      position: relative;
+    }
+
+    .tier-badge {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .tier-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+
+    .tier-sub { font-size: 0.86rem; color: var(--muted); margin-bottom: 22px; }
+
+    .price-block {
+      border-top: 1px solid var(--line-subtle);
+      border-bottom: 1px solid var(--line-subtle);
+      padding: 18px 0;
+      margin-bottom: 22px;
+    }
+
+    .price-now {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.3rem;
+      font-weight: 500;
+      color: var(--ink);
+      line-height: 1;
+    }
+
+    .price-note {
+      font-size: 0.78rem;
+      color: var(--gold);
+      letter-spacing: 0.06em;
+      margin-top: 6px;
+    }
+
+    .tier-desc { font-size: 0.91rem; color: var(--muted); margin-bottom: 22px; }
+
+    .feature-list { list-style: none; font-size: 0.88rem; color: #d8d3c9; }
+    .feature-list li { padding: 7px 0 7px 18px; position: relative; }
+    .feature-list li::before { content: "—"; position: absolute; left: 0; color: var(--gold); }
+
+    .scope-note {
+      margin-top: 32px;
+      border-left: 2px solid var(--gold);
+      background: var(--surface);
+      padding: 20px 26px;
+      font-size: 0.87rem;
+      color: var(--muted);
+    }
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 20px;
+    }
+
+    .step {
+      background: var(--surface);
+      border: 1px solid var(--line-subtle);
+      padding: 30px 26px;
+    }
+
+    .step-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    .step h3 { font-size: 1rem; font-weight: 500; margin-bottom: 8px; }
+    .step p { font-size: 0.89rem; color: var(--muted); }
+
+    .audit-box {
+      border: 1px solid var(--gold);
+      background: linear-gradient(135deg, #16181c 0%, #1d1b17 100%);
+      padding: 52px 44px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .audit-box h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.8rem, 3.2vw, 2.4rem);
+      font-weight: 400;
+      margin-bottom: 10px;
+    }
+
+    .audit-box p { color: var(--muted); max-width: 580px; font-size: 0.94rem; }
+
+    footer { padding: 48px 0; font-size: 0.82rem; color: var(--muted); letter-spacing: 0.03em; }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
+
+    @media (max-width: 640px) {
+      .nav-links a:not(.btn-outline-sm) { display: none; }
+      .hero { padding: 76px 0 64px; }
+      section { padding: 64px 0; }
+      .audit-box { padding: 34px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">RoamReach Studio</a>
+      <nav class="nav-links">
+        <a href="#why">Korean Market</a>
+        <a href="#tiers">Partnership Tiers</a>
+        <a href="#process">Process</a>
+        <a href="#contact" class="btn-outline-sm">Private Inquiry</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="eyebrow">4 &amp; 5-STAR HOSPITALITY · SOUTH KOREA INBOUND</div>
+        <h1>Curated Korean Storytelling for <em>Distinguished</em> Hotels.</h1>
+        <p>
+          RoamReach Studio is a global hotel digital marketing studio partnering with 4- and 5-star properties to cultivate authentic presence among high-intent South Korean travelers—through vetted creators, editorial stays, and discreet end-to-end management.
+        </p>
+        <div class="cta-row">
+          <a href="#contact" class="btn-gold">Request Complimentary Market Audit</a>
+          <a href="#tiers" class="btn-ghost">Explore Partnership Tiers</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="why">
+      <div class="container">
+        <div class="eyebrow">THE KOREAN DISCOVERY JOURNEY</div>
+        <h2 class="section-title">How Discerning Korean Travelers Choose Luxury Stays</h2>
+        <p class="section-lead">
+          Affluent travelers from South Korea rarely book 4- and 5-star properties from OTA listings alone. Before reserving, they look for trusted, editorial stay narratives on Korea's dominant search engine, NAVER, alongside Instagram Reels and YouTube.
+        </p>
+
+        <div class="insight-grid">
+          <div class="insight-card">
+            <div class="insight-num">01</div>
+            <h3>Brand-Aligned Creator Curation</h3>
+            <p>
+              Every creator is individually vetted for visual restraint, editorial tone, and genuine Korean audience engagement—never mass-seeding or mismatched profiles.
+            </p>
+          </div>
+          <div class="insight-card">
+            <div class="insight-num">02</div>
+            <h3>Discreet Full Management</h3>
+            <p>
+              From talent shortlisting and stay coordination to creative briefs, publication review, and final reporting—your marketing team stays effortlessly in control.
+            </p>
+          </div>
+          <div class="insight-card">
+            <div class="insight-num">03</div>
+            <h3>Invitation Partner Terms</h3>
+            <p>
+              As we expand our international 4–5 star portfolio, selected properties receive structured multi-month representation at preferential partner rates.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tiers">
+      <div class="container">
+        <div class="eyebrow">PARTNERSHIP TIERS</div>
+        <h2 class="section-title">Structured for Every Property Scale</h2>
+        <p class="section-lead">
+          Select the campaign horizon, creator tier, and visual format tailored to your property's positioning.
+        </p>
+
+        <div class="tiers-grid">
+          <div class="tier-card">
+            <div>
+              <div class="tier-badge">TIER I · PILOT</div>
+              <h3>Essential</h3>
+              <div class="tier-sub">3-Month Engagement · 4–5 Creator Teams</div>
+              <div class="price-block">
+                <div class="price-now">$990</div>
+                <div class="price-note">Early Partner Rate (Standard $1,600)</div>
+              </div>
+              <p class="tier-desc">
+                A focused 3-month introduction to establish credible Korean search and social storytelling through vetted boutique travel creators.
+              </p>
+              <ul class="feature-list">
+                <li>4–5 vetted Korean travel bloggers &amp; Instagram creators</li>
+                <li>Brand-fit screening &amp; hosted stay coordination</li>
+                <li>Bespoke creative brief &amp; deliverable tracking</li>
+                <li>Publication verification &amp; executive summary</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="tier-card featured">
+            <div>
+              <div class="tier-badge">TIER II · RECOMMENDED</div>
+              <h3>Signature</h3>
+              <div class="tier-sub">6-Month Engagement · 8–10 Creator Teams</div>
+              <div class="price-block">
+                <div class="price-now">$1,890</div>
+                <div class="price-note">Early Partner Rate (Standard $3,200)</div>
+              </div>
+              <p class="tier-desc">
+                Sustained 6-month presence pairing in-depth NAVER editorial reviews with high-reach Instagram Reels and YouTube Shorts.
+              </p>
+              <ul class="feature-list">
+                <li>8–10 established mid-tier Korean travel creators</li>
+                <li>Balanced editorial articles &amp; short-form video</li>
+                <li>Calendar pacing aligned with Korean holiday peaks</li>
+                <li>Shortlist approval, brief &amp; content review</li>
+                <li>Mid-campaign &amp; final deliverable reporting</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="tier-card">
+            <div>
+              <div class="tier-badge">TIER III · FLAGSHIP</div>
+              <h3>Premier</h3>
+              <div class="tier-sub">6-Month Engagement · 10–12 Top-Tier Creators</div>
+              <div class="price-block">
+                <div class="price-now">$3,500~</div>
+                <div class="price-note">Custom Flagship Scope</div>
+              </div>
+              <p class="tier-desc">
+                Designed for flagship 5-star resorts and urban luxury hotels seeking premier lifestyle creators and reusable editorial assets.
+              </p>
+              <ul class="feature-list">
+                <li>10–12 premier Korean luxury &amp; lifestyle creators</li>
+                <li>Priority focus on high-reach video &amp; editorial</li>
+                <li>Secondary usage licensing coordination for hotel channels</li>
+                <li>Dedicated creative direction &amp; bespoke reporting</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="scope-note">
+          <strong>Scope Clarity:</strong> Retainer fees cover full agency management, creator vetting, scheduling, and deliverable verification. Complimentary hosted stays (and any optional talent appearance fees for Premier creators) are approved directly by the property. We guarantee contracted publication deliverables—never artificial search-ranking promises.
+        </div>
+      </div>
+    </section>
+
+    <section id="process">
+      <div class="container">
+        <div class="eyebrow">WORKFLOW</div>
+        <h2 class="section-title">Effortless Execution from Audit to Publication</h2>
+        <p class="section-lead">
+          Every stage is structured to respect your team's time while preserving full brand approval.
+        </p>
+
+        <div class="process-grid">
+          <div class="step">
+            <div class="step-num">01</div>
+            <h3>Market Audit</h3>
+            <p>Complimentary review of your property's current presence across NAVER and Korean social channels.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">02</div>
+            <h3>Talent Approval</h3>
+            <p>You review and approve every curated creator profile before any stay dates are offered.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">03</div>
+            <h3>Hosted Stays</h3>
+            <p>We manage logistics, editorial guidelines, and on-time publication of all agreed assets.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">04</div>
+            <h3>Final Dossier</h3>
+            <p>Receive a consolidated report of all live links, visual assets, and seasonal insights.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" style="border-bottom: none;">
+      <div class="container">
+        <div class="audit-box">
+          <div>
+            <h2>Begin With a Complimentary Korean Market Audit</h2>
+            <p>
+              Before committing to any partnership, allow us to prepare a private, complimentary brief on how your property currently appears across NAVER and Korean social channels—with zero obligation.
+            </p>
+          </div>
+          <a href="mailto:juhwaji@naver.com?subject=Complimentary%20Korean%20Market%20Audit%20Inquiry" class="btn-gold">
+            Request Private Audit
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2026 RoamReach Studio · Hyunji J.</div>
+      <div>Direct Inquiry: <a href="mailto:juhwaji@naver.com" style="color: var(--gold); text-decoration: none;">juhwaji@naver.com</a></div>
+    </div>
+  </footer>
+
+</body>
+</html>
