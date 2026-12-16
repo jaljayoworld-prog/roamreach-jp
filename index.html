@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RoamReach Studio — ホテルの魅力を、韓国人旅行者へ。</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Sans+JP:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #faf8f5;
+      --surface: #ffffff;
+      --surface-alt: #f3efe8;
+      --ink: #1c1b19;
+      --muted: #656058;
+      --line: #e4ded4;
+      --accent: #2c4a3e;
+      --accent-soft: #e9f0ec;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    header {
+      border-bottom: 1px solid var(--line);
+      background: rgba(250, 248, 245, 0.9);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 68px;
+    }
+
+    .brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.45rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      align-items: center;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+    }
+
+    .btn-sm {
+      background: var(--accent);
+      color: #fff !important;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-weight: 500;
+      font-size: 0.85rem;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 96px 0 80px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .eyebrow {
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', 'Noto Sans JP', serif;
+      font-size: clamp(2.1rem, 4.5vw, 3.3rem);
+      line-height: 1.25;
+      font-weight: 600;
+      max-width: 780px;
+      margin-bottom: 22px;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 650px;
+      margin-bottom: 34px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      padding: 14px 28px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: opacity 0.2s;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.9;
+    }
+
+    .btn-secondary {
+      display: inline-block;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 14px 24px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: border-color 0.2s;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--ink);
+    }
+
+    /* Sections */
+    section {
+      padding: 80px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', 'Noto Sans JP', serif;
+      font-size: clamp(1.65rem, 3vw, 2.2rem);
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .section-lead {
+      color: var(--muted);
+      max-width: 680px;
+      margin-bottom: 44px;
+      font-size: 0.98rem;
+    }
+
+    /* Why Korean Market */
+    .insight-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .insight-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 26px;
+    }
+
+    .insight-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .insight-card p {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    /* Services */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 24px;
+    }
+
+    .service-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 32px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .service-card.featured {
+      border-color: var(--accent);
+      background: linear-gradient(180deg, #ffffff 0%, #f6faf8 100%);
+    }
+
+    .service-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .service-card h3 {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .price {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .service-desc {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .feature-list {
+      list-style: none;
+      border-top: 1px solid var(--line);
+      padding-top: 16px;
+      font-size: 0.88rem;
+      color: var(--ink);
+    }
+
+    .feature-list li {
+      padding: 5px 0 5px 18px;
+      position: relative;
+    }
+
+    .feature-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: bold;
+    }
+
+    /* Process */
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+    }
+
+    .step {
+      background: var(--surface-alt);
+      border-radius: 14px;
+      padding: 26px;
+    }
+
+    .step-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .step h3 {
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+    }
+
+    .step p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* Free Audit Banner */
+    .audit-box {
+      background: var(--accent);
+      color: #fff;
+      border-radius: 18px;
+      padding: 44px 36px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .audit-box h2 {
+      font-family: 'Cormorant Garamond', 'Noto Sans JP', serif;
+      font-size: clamp(1.5rem, 2.8vw, 2rem);
+      margin-bottom: 10px;
+    }
+
+    .audit-box p {
+      color: rgba(255, 255, 255, 0.86);
+      max-width: 580px;
+      font-size: 0.95rem;
+    }
+
+    .btn-white {
+      display: inline-block;
+      background: #fff;
+      color: var(--accent);
+      padding: 14px 28px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      white-space: nowrap;
+    }
+
+    /* Footer */
+    footer {
+      padding: 44px 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    @media (max-width: 640px) {
+      .nav-links a:not(.btn-sm) {
+        display: none;
+      }
+      .hero {
+        padding: 64px 0 56px;
+      }
+      section {
+        padding: 56px 0;
+      }
+      .audit-box {
+        padding: 32px 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">RoamReach Studio</a>
+      <nav class="nav-links">
+        <a href="#why">韓国市場について</a>
+        <a href="#services">サービス</a>
+        <a href="#process">進行の流れ</a>
+        <a href="#contact" class="btn-sm">無料分析を申し込む</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="eyebrow">INDEPENDENT HOTELS · KOREAN INBOUND MARKETING</div>
+        <h1>日本の魅力的なホテルを、<br />韓国人旅行者の「最初の選択肢」へ。</h1>
+        <p>
+          RoamReach Studioは、日本の宿泊施設が韓国人旅行者との接点を広げ、
+          直接予約や認知度を高めるためのデジタルマーケティング・スタジオです。
+          既存サイトの単なる翻訳ではなく、韓国人旅行者専用の韓国語ウェブサイト制作から、韓国人トラベルクリエイターとの協業まで一貫して支援いたします。
+        </p>
+        <div class="cta-row">
+          <a href="#contact" class="btn-primary">韓国市場での露出を無料分析する</a>
+          <a href="#services" class="btn-secondary">サービス内容を見る</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Korea -->
+    <section id="why">
+      <div class="container">
+        <div class="eyebrow">WHY KOREAN TRAVELERS</div>
+        <h2 class="section-title">なぜ「韓国語対応」と「韓国SNSでの口コミ」が重要なのか</h2>
+        <p class="section-lead">
+          訪日韓国人旅行者は、予約前にGoogleではなく韓国最大の検索エンジン「NAVER」やInstagram・ブログで宿泊先のリアルな体験談を検索します。
+        </p>
+
+        <div class="insight-grid">
+          <div class="insight-card">
+            <h3>1. 自動翻訳では伝わらない魅力</h3>
+            <p>
+              画像内の日本語案内や細かな宿泊プランはブラウザの自動翻訳では読めません。韓国人旅行者にとって見やすく自然な韓国語ページが、予約の安心感につながります。
+            </p>
+          </div>
+          <div class="insight-card">
+            <h3>2. NAVER検索での「口コミ不足」</h3>
+            <p>
+              どれほど素晴らしいホテルでも、NAVERブログや韓国SNS上に体験レビューが少ないと、比較検討の段階で候補から外れてしまうケースが多く見られます。
+            </p>
+          </div>
+          <div class="insight-card">
+            <h3>3. 明確なスコープと適正価格</h3>
+            <p>
+              現在ポートフォリオ拡充期間のため、一般的な大手マーケティング代理店と比較して導入しやすい特別条件にてプロジェクトをご提案しております。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services">
+      <div class="container">
+        <div class="eyebrow">SERVICES</div>
+        <h2 class="section-title">目的に合わせて選べる3つのプラン</h2>
+        <p class="section-lead">
+          貴ホテルの現在のホームページ状況や集客課題に合わせて、単体プランまたは統合パッケージをお選びいただけます。
+        </p>
+
+        <div class="services-grid">
+          <!-- 01 -->
+          <div class="service-card">
+            <div>
+              <div class="service-num">01</div>
+              <h3>韓国人旅行者専用の韓国語サイト制作</h3>
+              <div class="price">$299 USD · 買い切り（一括）</div>
+              <p class="service-desc">
+                既存サイトとは別に、韓国人旅行者が直感的にホテルの魅力と周辺環境を把握できる専用の韓国語ウェブサイトを新たに制作します。
+              </p>
+              <ul class="feature-list">
+                <li>客室・館内の写真や魅力を分かりやすく構成</li>
+                <li>ホテル周辺の観光スポット・交通アクセスも直感的に紹介</li>
+                <li>韓国語ネイティブ視点での自然な表現とデザイン</li>
+                <li>スマートフォン最適化・既存の予約導線へスムーズに接続</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- 02 -->
+          <div class="service-card featured">
+            <div>
+              <div class="service-num">02</div>
+              <h3>韓国人トラベルクリエイター協業</h3>
+              <div class="price">$699 USD · 6ヶ月キャンペーン</div>
+              <p class="service-desc">
+                厳選された韓国人旅行ブロガー・インフルエンサー（最大10組）との宿泊タイアップをコーディネートし、NAVERやSNSでの検索露出と口コミ資産を構築します。
+              </p>
+              <ul class="feature-list">
+                <li>ホテルの雰囲気に合うクリエイター選定・マッチング</li>
+                <li>宿泊スケジュールおよび掲載内容の調整・管理</li>
+                <li>記事・リール等の投稿公開および完了確認</li>
+                <li>キャンペーン終了後の掲載レポートご提出</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- 03 -->
+          <div class="service-card">
+            <div>
+              <div class="service-num">03</div>
+              <h3>オールインワン・パッケージ</h3>
+              <div class="price">個別お見積り（セット割引）</div>
+              <p class="service-desc">
+                「01 韓国語専用サイト制作」と「02 クリエイター協業（6ヶ月・最大10組）」を組み合わせ、韓国人旅行者の認知獲得から予約導線までを一体で整えます。
+              </p>
+              <ul class="feature-list">
+                <li>韓国語専用サイト構築＋6ヶ月間の継続的な口コミ創出</li>
+                <li>インフルエンサー投稿から韓国語ページへの送客</li>
+                <li>プロジェクト開始前の明確な範囲・スケジュール提示</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Process -->
+    <section id="process">
+      <div class="container">
+        <div class="eyebrow">HOW WE WORK</div>
+        <h2 class="section-title">ご依頼から公開までの流れ</h2>
+        <p class="section-lead">
+          ホテルご担当者様のお手間を最小限に抑え、明確なステップで進行いたします。
+        </p>
+
+        <div class="process-grid">
+          <div class="step">
+            <div class="step-num">01</div>
+            <h3>現状分析・ヒアリング</h3>
+            <p>貴ホテルの強みやターゲット層、現在の韓国市場における検索露出状況を確認し、最適な方向性を整理します。</p>
+          </div>
+          <div class="step">
+            <div class="step-num">02</div>
+            <h3>制作・クリエイター調整</h3>
+            <p>韓国語ページのデザイン構築、または条件に合う韓国人クリエイターの選定・宿泊日程の調整を進めます。</p>
+          </div>
+          <div class="step">
+            <div class="step-num">03</div>
+            <h3>公開・レポート納品</h3>
+            <p>韓国語ページの公開および記事・SNS投稿の完了を確認し、成果物と今後の運用ポイントをまとめて納品します。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Free Audit CTA -->
+    <section id="contact" style="border-bottom: none;">
+      <div class="container">
+        <div class="audit-box">
+          <div>
+            <h2>まずは「無料・韓国市場マーケティング分析」から</h2>
+            <p>
+              貴ホテルが現在、韓国の主要検索エンジン（NAVER）やSNSでどの程度露出しているか、競合ホテルと比較してどのような状況にあるかを無料で簡易分析し、レポートとしてお送りいたします。分析後、実際のご依頼を強要することは一切ございません。
+            </p>
+          </div>
+          <a href="mailto:juhwaji@naver.com?subject=%E9%9F%93%E5%9B%BD%E5%B8%82%E5%A0%B4%E3%83%9E%E3%83%BC%E3%82%B1%E3%83%86%E3%82%A3%E3%83%B3%E3%82%B0%E7%84%A1%E6%96%99%E5%88%86%E6%9E%90%E3%81%AE%E3%81%94%E4%BE%9D%E9%A0%BC" class="btn-white">
+            メールで無料分析を申し込む
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2026 RoamReach Studio · Hyunji J.</div>
+      <div>Contact: <a href="mailto:juhwaji@naver.com" style="color: inherit;">juhwaji@naver.com</a> · <a href="https://roamreachstudio.framer.website" target="_blank" rel="noopener" style="color: inherit;">English Site</a></div>
+    </div>
+  </footer>
+
+</body>
+</html>
